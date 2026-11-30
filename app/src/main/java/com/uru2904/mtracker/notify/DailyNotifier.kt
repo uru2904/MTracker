@@ -90,7 +90,8 @@ object DailyNotifier {
         val dateOf = { ms: Long -> cal.logicalDate(LocalDateTime.ofInstant(Instant.ofEpochMilli(ms), zone)) }
         val rotation = listOf("Full A", "Full B", "Full C")
         val next = sessions.lastOrNull { it.routine in rotation }?.routine?.let { rotation[(rotation.indexOf(it) + 1) % 3] } ?: "Full A"
-        val gym = DayLights.gym(sessions.lastOrNull()?.let { ChronoUnit.DAYS.between(dateOf(it.start), day).coerceAtLeast(0) }, next)
+        val in7 = sessions.map { dateOf(it.start) }.filter { ChronoUnit.DAYS.between(it, day) in 0..6 }.distinct().size
+        val gym = DayLights.gym(if (sessions.isEmpty()) null else in7, next)
 
         // Sueño: promedio de las últimas 3 noches con datos contra lo esperado de cada turno
         val nights = runCatching {

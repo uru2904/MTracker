@@ -31,12 +31,12 @@ object DayLights {
         return Topic("Comida", light, "${n(kcal)} / ${n(kcalTarget)} kcal · ${n(protein)} g P")
     }
 
-    /** Gym: verde hasta 3 días desde la última sesión, amarillo 4–5, rojo 6 o más. */
-    fun gym(daysSince: Long?, next: String): Topic = when {
-        daysSince == null -> Topic("Gym", Light.NONE, "sin datos")
-        daysSince <= 3 -> Topic("Gym", Light.GREEN, ago(daysSince))
-        daysSince <= 5 -> Topic("Gym", Light.YELLOW, "${ago(daysSince)} · toca $next")
-        else -> Topic("Gym", Light.RED, "${ago(daysSince)} · toca $next")
+    /** Gym: entrenamientos en los últimos 7 días (igual que el anillo de Inicio): 3+ verde, 2 amarillo, 0–1 rojo. */
+    fun gym(daysIn7: Int?, next: String): Topic = when {
+        daysIn7 == null -> Topic("Gym", Light.NONE, "sin datos")
+        daysIn7 >= 3 -> Topic("Gym", Light.GREEN, "$daysIn7 / 3 en 7 días")
+        daysIn7 == 2 -> Topic("Gym", Light.YELLOW, "$daysIn7 / 3 en 7 días · toca $next")
+        else -> Topic("Gym", Light.RED, "$daysIn7 / 3 en 7 días · toca $next")
     }
 
     /** Sueño: promedio de las últimas noches contra lo esperado del turno. */

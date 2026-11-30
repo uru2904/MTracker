@@ -137,7 +137,7 @@ object WidgetUpdater {
     /** Dato corto debajo de cada tema del semáforo. */
     private fun short(t: Topic, d: WidgetData): String = when (t.name) {
         "Comida" -> "${n(d.prot)}/${d.protT} g"
-        "Gym" -> when (val s = d.gymDaysSince) { null -> "sin datos"; 0L -> "hoy"; 1L -> "ayer"; else -> "hace $s d" }
+        "Gym" -> t.value.substringBefore(" en").let { if (t.light == Light.NONE) it else "$it en 7 d" }
         "Peso" -> t.value.replace(" días", " d").replace(" día", " d")
         "Sueño" -> d.lastSleepMin?.let { DayLights.hm(it) } ?: "sin datos"
         else -> t.value.substringBefore(" /")
